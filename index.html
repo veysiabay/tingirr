@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tingirr</title>
+<meta name="description" content="Run through a Turkish bazaar with a swinging tea tray. Serve the shopkeepers, dodge the crowd and spin the tray all the way without spilling a drop.">
+<meta name="theme-color" content="#f0cf95">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/three.min.js"></script>
+</head>
+<body>
+<div id="stage"></div>
+<main id="ui">
+  <section id="menu" class="view" hidden>
+    <header><button class="snd ico" data-a="sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg></button><span class="purse"><i class="gold"></i><b class="coins"></b></span></header>
+    <h1>Tingirr</h1>
+    <p id="rec" class="patch"><span data-t="best"></span> <b id="best"></b> m</p>
+    <div id="gift" class="card" hidden><b id="gday"></b><p id="gtxt"></p><button id="take" class="btn small" data-t="take"></button></div>
+    <footer><button id="play" class="btn" data-t="play"></button><nav><button id="shopb" class="btn alt" data-t="shop"></button><button id="goalb" class="btn alt" data-t="goals"></button></nav>
+      <p class="links"><a href="privacy.html" data-t="privacy"></a> <button id="adset" class="link" data-t="adset" hidden></button></p></footer>
+  </section>
+  <section id="hudbox" class="view" hidden>
+    <header><button id="pause" class="ico" data-a="pause"><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.500 5H17v14h-3.500z"/></svg></button><strong><span id="m">0</span><small> m</small></strong><span class="purse"><i class="gold"></i><b id="l">0</b><em id="x"></em></span></header>
+    <div id="status"><div id="teas"></div><div id="bar"><i id="fill"></i></div></div><p id="place"></p><p id="word"></p><div id="finger" hidden><i></i></div><p id="hint" class="patch" hidden></p>
+  </section>
+  <section id="paused" class="view shade" hidden><div class="card"><h2 data-t="pause"></h2><button id="resume" class="btn" data-t="resume"></button><button id="home" class="btn alt" data-t="home"></button></div></section>
+  <section id="over" class="view shade" hidden><div class="card"><h2 id="why"></h2><p id="recnew" data-t="record"></p><p class="big"><b id="oM"></b> m</p><p class="stats"><span data-t="served"></span> <b id="oG"></b> · <span data-t="turns"></span> <b id="oT"></b></p><p class="won"><i class="gold"></i><b id="oL"></b></p><div id="dones"></div>
+    <button id="revive" class="btn ad"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span data-t="revive"></span></button><button id="twice" class="btn ad"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span data-t="twice"></span></button>
+    <button id="again" class="btn" data-t="again"></button><button id="home2" class="btn alt" data-t="home"></button></div></section>
+  <section id="shop" class="view page" hidden><header><button class="back btn small" data-t="back"></button><span class="purse"><i class="gold"></i><b class="coins"></b></span></header><h2 data-t="shop"></h2><div id="looks"></div></section>
+  <section id="goalv" class="view page" hidden><header><button class="back btn small" data-t="back"></button><span class="purse"><i class="gold"></i><b class="coins"></b></span></header><h2 data-t="goals"></h2><ul id="goals"></ul></section>
+  <div id="floats" aria-hidden="true"></div><p id="toast" role="status" hidden></p>
+</main>
+<script src="lang.js"></script><script src="js/core.js"></script><script src="js/store.js"></script><script src="js/audio.js"></script><script src="js/ads.js"></script><script src="js/art.js"></script><script src="js/game.js"></script><script src="js/app.js"></script>
+</body>
+</html>
