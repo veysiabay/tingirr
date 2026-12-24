@@ -14,11 +14,11 @@ class Thing {
 class Run {
   constructor(rand) {
     this.rand = rand || Math.random; this.pos = 0; this.time = 0; this.x = 0; this.tx = 0; this.vx = 0; this.a = 0; this.va = 0; this.spun = 0;
-    this.teas = 3; this.got = 0; this.combo = 0; this.guests = 0; this.loops = 0; this.fevers = 0; this.meter = 0; this.fever = 0; this.safe = 0; this.slip = 0; this.wet = 0; this.stun = 0;
+    this.teas = 4; this.got = 0; this.combo = 0; this.guests = 0; this.loops = 0; this.fevers = 0; this.meter = 0; this.fever = 0; this.safe = 0; this.slip = 0; this.wet = 0; this.stun = 0;
     this.things = []; this.events = []; this.next = 26; this.gap = 0; this.side = 1; this.sinceTea = 0; this.over = null; this.revived = false;
   }
   get metres() { return Math.floor(this.pos); }
-  get speed() { return (8 + 10 * (1 - Math.exp(-this.pos / 600))) * (this.stun > 0 ? 0.55 : 1) * (this.fever ? 1.15 : 1); }
+  get speed() { return (7.5 + 10 * (1 - Math.exp(-this.pos / 750))) * (this.stun > 0 ? 0.55 : 1) * (this.fever ? 1.15 : 1); }
   get tipX() { return this.x + HAND + Math.sin(this.a) * ROPE; }
   get mult() { return 1 + Math.min(4, Math.floor(this.combo / 5)); }
   say(name, data) { this.events.push(Object.assign({ name }, data)); }
@@ -54,7 +54,7 @@ class Run {
       if (Math.abs(near) > k.d + 0.15) continue;
       if (o.kind === 'coin') { if (dx < k.w + 0.35 || (tip < 0.6 && Math.cos(this.a) < 2) || this.fever) { o.done = o.gone = true; this.say('coin', { o, n: this.pay(1) }); } }
       else if (o.kind === 'tea') { if (dx < k.w + 0.3 || tip < 0.6) { o.done = o.gone = true; this.teas = Math.min(MAXTEA, this.teas + 3); this.say('tea', { o }); } }
-      else if (dx < k.w + 0.24) {
+      else if (dx < k.w + 0.18) {
         o.done = true;
         if (o.kind === 'soap') { if (!this.fever) { this.slip = 1.1; this.va += this.vx > 0 ? -3.2 : 3.2; this.say('slip', { o }); } }
         else if (this.fever) { o.fly = true; this.say('smash', { o, n: this.pay(3) }); }
@@ -69,14 +69,14 @@ class Run {
   }
   crash(o) {
     if (!this.teas) { this.over = o.kind; this.say('dead', { o }); return; }
-    this.lose(3); this.safe = 1.3; this.stun = 0.6; this.va += (this.x < o.x ? -1 : 1) * 3; o.fly = true; this.say('crash', { o });
+    this.lose(2); this.safe = 1.7; this.stun = 0.6; this.va += (this.x < o.x ? -1 : 1) * 3; o.fly = true; this.say('crash', { o });
   }
   revive() { this.over = null; this.revived = true; this.teas = 4; this.safe = 3; this.things = this.things.filter(o => o.pos > this.pos + 14 || !o.k.hit); }
 
   add(kind, pos, x, extra) { const o = new Thing(kind, pos, x, extra); this.things.push(o); return o; }
   spawn() { while (this.next < this.pos + 78) this.row(this.next); }
   row(pos) { // her sırada geçilebilir bir boşluk vardır ve bir öncekine yetişilebilir uzaklıktadır
-    const r = this.rand, lvl = clamp(pos / 750, 0, 1), hot = r(), step = lerp(10.5, 9.4, lvl);
+    const r = this.rand, lvl = clamp(pos / 950, 0, 1), hot = r(), step = lerp(10.5, 9.4, lvl);
     this.gap = clamp(this.gap + (r() - 0.5) * lerp(2.8, 4.6, lvl), -HALF + 0.3, HALF - 0.3);
     const free = lerp(0.9, 0.32, lvl), fits = (kind, x) => Math.abs(x - this.gap) > KINDS[kind].w + (KINDS[kind].sweep || 0) + free, bag = ['crate', 'crate'];
     if (pos > 70) bag.push('porter', 'crowd'); if (pos > 130) bag.push('cat', 'soap'); if (pos > 200) bag.push('cart', 'porter', 'crowd');
